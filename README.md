@@ -1,6 +1,6 @@
-# Seta · Giorgi Seturidze
+## [Open website · 21seta.github.io](https://21seta.github.io/)
 
-[Visit the portfolio](https://21seta.github.io/)
+**[Seta · Giorgi Seturidze](https://21seta.github.io/)**
 
 A personal QA portfolio featuring manual, browser and API testing. The bilingual chat uses the published profile and project descriptions. Gmail opens a draft that the visitor can review and send.
 
