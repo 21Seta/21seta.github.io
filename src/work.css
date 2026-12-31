@@ -1,0 +1,236 @@
+/* Editable content can vary in length in either language. */
+.logo,
+nav a,
+.bar .dark,
+.actions .pill,
+.detail-inner .source,
+footer .source,
+.heading-group,
+.work-controls,
+.project-text,
+.tech,
+.about > div,
+.role {
+  min-width: 0;
+}
+.logo strong,
+.bar .dark span,
+nav a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: inherit;
+}
+.logo strong {
+  max-width: 20vw;
+}
+.bar .dark {
+  max-width: 27%;
+}
+.bar .mode,
+.bar .menu {
+  flex-shrink: 0;
+}
+nav {
+  min-width: 0;
+}
+.actions,
+footer,
+.work-heading,
+.work-controls,
+.project-actions {
+  flex-wrap: wrap;
+}
+.role,
+.lead,
+.project,
+.about,
+.actions,
+.work-heading,
+.modal-inner,
+.edit-dialog,
+footer,
+.print-only {
+  overflow-wrap: anywhere;
+}
+.project-line .tech {
+  max-width: min(38vw, 25rem);
+  justify-content: flex-end;
+}
+.tech span {
+  white-space: normal;
+  max-width: 100%;
+}
+.detail-inner p,
+.lead,
+.detail-inner li {
+  white-space: pre-line;
+}
+.detail-inner .tech.full-tags {
+  display: flex;
+}
+.about.single-section {
+  grid-template-columns: 1fr;
+}
+.about.single-section > div {
+  max-width: 46rem;
+}
+.about dt {
+  padding-right: 0.7rem;
+}
+.heading-group,
+.work-controls,
+.project-actions,
+.minor,
+.edit-key,
+.admin-entry,
+.pair-head,
+.edit-title,
+.check-row,
+.edit-controls,
+.edit-notice,
+.admin-jumps,
+.icon-options {
+  display: flex;
+  align-items: center;
+}
+.heading-group {
+  gap: 0.55rem;
+}
+.about .heading-group:not(:empty) {
+  margin-bottom: 1.3rem;
+}
+.about .heading-group h2 {
+  margin: 0;
+}
+.work-controls {
+  gap: 1rem;
+}
+.project-actions {
+  gap: 0.4rem 1.25rem;
+  margin-top: 0.45rem;
+}
+.project-actions:empty {
+  display: none;
+}
+@media (max-width: 815px) {
+  .manage-link {
+    margin-right: -0.65rem;
+  }
+  .bar .mode {
+    width: 2rem;
+  }
+  .bar .dark {
+    max-width: 28%;
+  }
+}
+@media (max-width: 680px) {
+  .admin-grid,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-section {
+    margin-top: 1.55rem;
+    padding-top: 1.55rem;
+  }
+  .admin-jumps a {
+    font-size: 0.81rem;
+    padding: 0.45rem 0.5rem;
+  }
+  .admin-entry {
+    padding: 0.94rem;
+    gap: 0.75rem;
+  }
+  .work-entry {
+    padding-inline: 0;
+  }
+  .work-controls {
+    gap: 0.7rem;
+    justify-content: space-between;
+  }
+  .work-heading {
+    gap: 0.45rem;
+  }
+  .work-controls .minor {
+    font-size: 0.85rem;
+  }
+  .about .heading-group:not(:empty) {
+    margin-bottom: 1rem;
+  }
+  .edit-title,
+  .edit-bottom,
+  .edit-fields,
+  .delete-question {
+    padding: 1rem;
+  }
+  .edit-controls {
+    gap: 0.35rem;
+  }
+  .edit-controls .minor,
+  .edit-controls .pill {
+    padding: 0.58rem;
+    font-size: 0.84rem;
+  }
+  .bar .dark {
+    max-width: 30%;
+  }
+  .edit-fields :is(input:not([type="checkbox"]), textarea, select) {
+    min-width: 0;
+  }
+}
+@media (max-width: 580px) {
+  .work-controls:has(.minor) {
+    width: 100%;
+  }
+  .bar .dark {
+    max-width: 33%;
+  }
+  .bar .dark:has(span) {
+    padding-inline: 0.7rem;
+  }
+  .bar .dark svg {
+    display: none;
+  }
+  .bar {
+    gap: 0.52rem;
+  }
+  .bar .manage-link {
+    margin-right: 0;
+  }
+  .logo strong {
+    max-width: 17vw;
+  }
+  .icon-options {
+    gap: 0.2rem;
+  }
+  .icon-options button {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+  .work-entry .hidden-label {
+    font-size: 0.68rem;
+  }
+}
+@media (max-width: 360px) {
+  .edit-controls .minor,
+  .edit-controls .pill {
+    font-size: 0.78rem;
+    padding: 0.44rem;
+  }
+  .bar {
+    gap: 0.3rem;
+  }
+  .bar .dark {
+    max-width: 30%;
+  }
+}
+@media print {
+  .owner-only {
+    display: none !important;
+  }
+}
+
+.clear-bio {
+  justify-self: start;
+  margin-top: -0.6rem;
+}
