@@ -108,13 +108,18 @@ function answer(
       )
     )
       return direct ? { text: c.reach } : fallback;
-    if (/github|git hub|გითჰაბ|social links/.test(q)) {
+    if (/github|git hub|გითჰაბ|social links|linkedin|linked in|ლინკდინ|ლინქდინ/.test(q)) {
       const links = [
         ...(p.github && p.githubLabel
           ? [{ label: p.githubLabel, url: "https://github.com/" + p.github }]
           : []),
         ...p.links,
       ];
+      if (/linkedin|linked in|ლინკდინ|ლინქდინ/.test(q)) {
+        const linked = links.filter((l) => /^https?:\/\/([a-z0-9-]+\.)?linkedin\.com\//i.test(l.url));
+        if (!linked.length || (!p.showProfile && !p.showFooter)) return fallback;
+        return { text: lang === "ka" ? "LinkedIn-ის პროფილი" : "LinkedIn profile", links: linked };
+      }
       return (p.showProfile || p.showFooter) && links.length
         ? { text: lang === "ka" ? "პროფილის ბმულები" : "Profile links", links }
         : fallback;

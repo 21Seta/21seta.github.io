@@ -8,7 +8,6 @@ import {
   Menu,
   X,
   Plus,
-  Printer,
   Moon,
   Sun,
   Activity,
@@ -22,6 +21,14 @@ import Contact from "./contact";
 import type { Project, WorkList } from "./projects";
 import {ProjectIcon} from "./project-icon";
 
+
+function LinkedIn() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path fillRule="evenodd" d="M3.4 1h17.2A2.4 2.4 0 0 1 23 3.4v17.2a2.4 2.4 0 0 1-2.4 2.4H3.4A2.4 2.4 0 0 1 1 20.6V3.4A2.4 2.4 0 0 1 3.4 1ZM4.3 9.25h3.18v10.2H4.3zm1.6-5.09a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7Zm3.59 5.09v10.2h3.16v-5.04c0-1.33.25-2.62 1.9-2.62 1.62 0 1.65 1.52 1.65 2.7v4.96h3.17v-5.6c0-2.75-.59-4.86-3.8-4.86-1.54 0-2.57.85-3 1.65h-.05V9.25z"/>
+    </svg>
+  );
+}
 
 function GitHub() {
   return (
@@ -133,6 +140,8 @@ function External({
     <a href={link.url} className={style} target="_blank" rel="noreferrer">
       {/^https?:\/\/(www\.)?github\.com\//i.test(link.url) ? (
         <GitHub />
+      ) : /^https?:\/\/([a-z0-9-]+\.)?linkedin\.com\//i.test(link.url) ? (
+        <LinkedIn />
       ) : (
         <Link2 size={17} />
       )}
@@ -396,7 +405,7 @@ export default function Portfolio({person,work}:{person:Profile;work:WorkList}){
                 </h1>
               )}
               {person.intro && <p className="lead">{person.intro}</p>}
-              {(links.length > 0 || person.print) && (
+              {(links.length > 0) && (
                 <div className="actions">
                   {links.map((link, i) => (
                     <External
@@ -405,15 +414,6 @@ export default function Portfolio({person,work}:{person:Profile;work:WorkList}){
                       style={"pill " + (i === 0 ? "primary" : "outline")}
                     />
                   ))}
-                  {person.print && (
-                    <button
-                      className="pill outline"
-                      onClick={() => window.print()}
-                    >
-                      <Printer size={17} />
-                      {person.print}
-                    </button>
-                  )}
                   
                 </div>
               )}

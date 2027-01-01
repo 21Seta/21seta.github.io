@@ -20,7 +20,6 @@ export const defaults = {
   collapse: "Collapse all",
   aboutTitle: "About me",
   toolkitTitle: "Toolkit",
-  print: "Print profile",
   githubLabel: "GitHub",
   footer: "",
   motionOn: "Motion on",
@@ -50,7 +49,9 @@ export const defaults = {
   showProfile: true,
   showFooter: true,
   showContact: true,
-  links: [] as { label: string; url: string }[],
+  links: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/giorgi-seturidze/" },
+  ],
   skills: [
     { label: "Browser", value: "Java, Selenium WebDriver" },
     { label: "API", value: "REST Assured" },
