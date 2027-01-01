@@ -208,6 +208,23 @@ export default function Chat({
   const modal = useRef<HTMLDialogElement>(null);
   const history = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
+  function openChat() {
+    const dialog = modal.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    field.current?.focus({ preventScroll: true });
+  }
+
+  // A shared #chat link can be opened directly or from the same page.
+  useEffect(() => {
+    function followLink() {
+      if (window.location.hash === "#chat") openChat();
+    }
+    followLink();
+    window.addEventListener("hashchange", followLink);
+    return () => window.removeEventListener("hashchange", followLink);
+  }, []);
+
   const c = strings[lang];
   const projects = p.showWork ? items.filter((item) => !item.hidden) : [];
   const topics: Topic[] = [];
@@ -247,20 +264,25 @@ export default function Chat({
     <>
       <button
         type="button"
-        className="pill primary chat-launch"
+        className="chat-launch primary"
+        title={p.chatTitle}
         aria-label={p.chatTitle}
         aria-haspopup="dialog"
-        onClick={() => {
-          modal.current?.showModal();
-          field.current?.focus();
-        }}
+        aria-controls="seta-chat"
+        onClick={openChat}
       >
         <MessageCircleMore size={21} />
         <span>{p.chatTitle}</span>
       </button>
       <dialog
         ref={modal}
+        id="seta-chat"
         className="site-chat"
+        onClose={() => {
+          if (window.location.hash === "#chat") {
+            window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+          }
+        }}
         lang={lang}
         aria-labelledby="chat-name"
         onClick={(e) => {

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 
-const controls = "button:not(:disabled),a.pill,a.source,nav a";
+const controls = "button:not(:disabled, .chat-launch),a.pill,a.source,nav a";
 const clamp = (value: number) => Math.min(1, Math.max(-1, value));
 
 type FloatState = {

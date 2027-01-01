@@ -1787,7 +1787,18 @@ footer,
   margin-top: -0.6rem;
 }
 
+/* Only animate the artwork. The clickable region stays fixed while hovering. */
 .chat-launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .52rem;
+  min-width: 48px;
+  min-height: 48px;
+  font-size: .945rem;
+  font-weight: 630;
+  line-height: 1.25;
+  touch-action: manipulation;
   position: fixed;
   bottom: max(1.2rem, env(safe-area-inset-bottom));
   right: 1.35rem;
@@ -1796,6 +1807,37 @@ footer,
   padding: 0.8rem 1.12rem;
   box-shadow: 0 4px 24px var(--shade);
   max-width: 15rem;
+}
+.chat-launch > * {
+  pointer-events: none;
+}
+.site-chat .chat-top .edit-key {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: none;
+  border-radius: 50%;
+}
+.site-chat .chat-top .edit-key:hover {
+  background: var(--light);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-motion="on"] .chat-launch {
+    transition: box-shadow .2s;
+  }
+  [data-motion="on"] .chat-launch svg {
+    transition: transform .28s cubic-bezier(.22,1.68,.36,1);
+  }
+  [data-motion="on"] .chat-launch:hover {
+    box-shadow: -3px 4px 0 var(--edge), 0 6px 24px var(--shade);
+  }
+  [data-motion="on"] .chat-launch:hover svg {
+    transform: translateY(-2px) rotate(-9deg) scale(1.08);
+  }
+  [data-motion="on"] .chat-launch:active svg {
+    transform: scale(.94);
+  }
 }
 .chat-launch span,
 .chat-top strong {
@@ -1981,6 +2023,7 @@ dialog.site-chat {
   text-align: center;
 }
 @media (max-width: 1260px) {
+  footer.wrap { padding-right: 3.2rem; }
   .chat-launch {
     padding: 0.78rem;
     right: 0.8rem;
@@ -1988,9 +2031,6 @@ dialog.site-chat {
   }
   .chat-launch span {
     display: none;
-  }
-  footer.wrap {
-    padding-right: 3.2rem;
   }
 }
 @media (max-width: 510px) {
